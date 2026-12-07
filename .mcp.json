@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "reeltrials": {
+      "type": "http",
+      "url": "https://reeltrials.com/api/mcp"
+    }
+  }
+}

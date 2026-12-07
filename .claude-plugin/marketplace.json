@@ -1,0 +1,13 @@
+{
+  "name": "reeltrials-tools",
+  "owner": {
+    "name": "XPilot Inc."
+  },
+  "plugins": [
+    {
+      "name": "reeltrials",
+      "source": "./",
+      "description": "Compare Instagram Trial Reels at equal ages, shortlist ideas to retest and plan a week of experiments."
+    }
+  ]
+}

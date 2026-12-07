@@ -1,0 +1,7 @@
+---
+name: trial-reels-testing
+description: Design a one-variable Instagram Trial Reels test and compare observed view lift from user-supplied measurements.
+---
+Ask for the original Reel, the intended audience, one change to test, and the elapsed observation window. Draft control and variant briefs that differ only in that change. Keep duration, caption and audio fixed for a hook test. Record the post URL, publication timestamp, measurement timestamp and views for each version. Compare only at equal elapsed age. Calculate lift as 100 × (variant views − original views) / original views. If the original has zero views, report the absolute difference instead. Explain plausible confounders and propose one follow-up replication. Use only supplied measurements. Return the briefs, a comparison table and the next experiment.
+
+For measured comparisons, pass labelled snapshots to compare_reels. If given a collection, use analyze_trial_reels for age cohorts or find_reel_opportunities for share-rate candidates. State the minimum reach used to filter candidates. For a week-long brief use create_trial_plan. The public server takes supplied metrics. Connected clients may use the separate workspace endpoint to retrieve observations. For a requested publication confirm the approved revision, destination account, and local date and time with the creator before scheduling. Report a schedule receipt as scheduled until a publication receipt exists.
