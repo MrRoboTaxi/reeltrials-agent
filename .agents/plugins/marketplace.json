@@ -1,0 +1,10 @@
+{
+  "name": "reeltrials-tools",
+  "interface": {"displayName": "ReelTrials"},
+  "plugins": [{
+    "name": "reeltrials",
+    "source": {"source": "local", "path": "./"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}
