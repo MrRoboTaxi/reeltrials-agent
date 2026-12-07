@@ -6,5 +6,77 @@
   "homepage": "https://reeltrials.com/mcp",
   "author": {
     "name": "XPilot Inc."
+  },
+  "repository": "https://github.com/MrRoboTaxi/reeltrials-agent",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ReelTrials",
+        "shortDescription": "Compare Instagram Trial Reels and plan retests",
+        "longDescription": "Compare Instagram Trial Reels at equal ages, shortlist ideas to retest and plan a week of experiments. Uses metrics you supply from Instagram Insights.",
+        "developerName": "XPilot Inc.",
+        "category": "Productivity",
+        "websiteURL": "https://reeltrials.com/mcp",
+        "supportURL": "https://reeltrials.com/contact",
+        "privacyPolicyURL": "https://reeltrials.com/privacy",
+        "termsOfServiceURL": "https://reeltrials.com/terms",
+        "defaultPrompt": [
+          "Compare my Instagram Trial Reels at 24 hours.",
+          "Plan a week of hook tests for my Reels."
+        ]
+      },
+      "onboardingSkill": "./skills/trial-reels-testing/SKILL.md",
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Equal ages",
+              "prompt": "At 24h, control has 1200 views and variant 1560. Compare.",
+              "tools_triggered": "compare_reels",
+              "expected_behavior": "360 additional views and 30% lift."
+            },
+            {
+              "description": "Different ages",
+              "prompt": "Compare 100 views at 2 hours to 300 at 24 hours.",
+              "tools_triggered": "compare_reels",
+              "expected_behavior": "Identify different ages, withhold lift."
+            },
+            {
+              "description": "Weekly brief",
+              "prompt": "Plan a seven-day caption test for pottery Reels aimed at beginners.",
+              "tools_triggered": "create_trial_plan",
+              "expected_behavior": "A seven-day single-variable brief."
+            },
+            {
+              "description": "Posting frequency",
+              "prompt": "Compare two 7-day periods at equal measurement ages. Previous 4 posts with 10000 summed reach, current 2 posts with 6000.",
+              "tools_triggered": "diagnose_reach",
+              "expected_behavior": "Per-post reach grew from 2500 to 3000, up 20 percent."
+            },
+            {
+              "description": "Cohort median",
+              "prompt": "Summarize three 24-hour trial snapshots with 10, 20 and 60 views labelled A, B and C.",
+              "tools_triggered": "analyze_trial_reels",
+              "expected_behavior": "Median 20, leader C."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported username lookup",
+              "prompt": "Fetch live Insights for a private account I do not own."
+            },
+            {
+              "description": "Unsupported deletion",
+              "prompt": "Delete my Instagram posts."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Book a flight to Paris."
+            }
+          ]
+        }
+      }
+    }
   }
 }
